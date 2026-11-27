@@ -1,13 +1,12 @@
-import type { Shop } from "@/types/shop";
+import { MOCK_SHOPS } from "@/data/MockData";
+import { NextResponse } from "next/server";
 
-const shops: Shop[] = [
-  { id: 1, name: "サロン ブラン", area: "渋谷", description: "カット・カラーが人気の駅近サロン" },
-  { id: 2, name: "ヘアラボ ノワール", area: "新宿", description: "ダメージケアに強いトリートメント専門店" },
-  { id: 3, name: "ビューティー ソレイユ", area: "横浜", description: "ヘッドスパが好評のリラックス空間" },
-  { id: 4, name: "ル・シエル", area: "表参道", description: "トレンドスタイルを提案するデザイナーズサロン" },
-  { id: 5, name: "アトリエ ミモザ", area: "吉祥寺", description: "ナチュラル志向のオーガニックサロン" },
-];
-
+// http://localhost:3000/api/shops
+// GETリクエスト（非同期通信）
 export async function GET() {
-  return Response.json(shops);
+    // TODO: DBからショップデータを取得
+    const shops = MOCK_SHOPS
+
+    // JSONでレスポンス
+    return NextResponse.json({ shops })
 }

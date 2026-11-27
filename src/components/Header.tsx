@@ -1,39 +1,22 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-
-const NAV_ITEMS = [
-  { href: "/", label: "トップ" },
-  { href: "/shop", label: "店舗" },
-  { href: "/booking", label: "予約" },
-  { href: "/mypage", label: "マイページ" },
-  { href: "/admin", label: "管理者" },
-];
+import Link from "next/link"
 
 export default function Header() {
-  const pathname = usePathname();
+  const linkClass = "text-sm rounded-full px-4 py-2 hover:bg-slate-500/10"
 
   return (
-    <header className="border-b border-black/[.08] dark:border-white/[.145]">
-      <nav className="mx-auto flex max-w-3xl flex-wrap items-center gap-4 px-6 py-4">
-        {NAV_ITEMS.map((item) => {
-          const isActive = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`text-sm font-medium transition-colors ${
-                isActive
-                  ? "text-foreground underline underline-offset-4"
-                  : "text-foreground/60 hover:text-foreground"
-              }`}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
+    <header className="sticky bg-white top-0 z-20 border-b">
+      <div className="mx-auto flex justify-start px-8 py-4">
+        <Link href="/">
+          <p className="text-2xl font-bold text-slate-900">Next Salon</p>
+        </Link>
+
+        <nav className="flex items-center gap-4 ml-8">
+          <Link href="/shop" className={linkClass}>店舗</Link>
+          <Link href="/booking" className={linkClass}>予約</Link>
+          <Link href="/mypage" className={linkClass}>マイページ</Link>
+          <Link href="/admin" className={linkClass}>管理者</Link>
+        </nav>
+      </div>
     </header>
-  );
+  )
 }
